@@ -1,0 +1,46 @@
+{
+  "name": "nuxt-hitsteps",
+  "version": "0.1.0",
+  "description": "Hitsteps web analytics as a Nuxt module: one-time install of the standard loader with automatic SPA route tracking",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nuxt-hitsteps",
+    "hitsteps",
+    "analytics",
+    "spa-tracking"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "exports": {
+    ".": {
+      "default": "./dist/module.mjs"
+    },
+    "./module": {
+      "default": "./dist/module.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  },
+  "peerDependencies": {
+    "@nuxt/kit": ">=3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hitsteps/nuxt-hitsteps.git"
+  },
+  "homepage": "https://github.com/Hitsteps/nuxt-hitsteps#readme",
+  "bugs": {
+    "url": "https://github.com/Hitsteps/nuxt-hitsteps/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
