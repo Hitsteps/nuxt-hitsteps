@@ -5,9 +5,10 @@ installation that replaces the manual tracking snippet. The standard Hitsteps lo
 client-side route changes automatically (NuxtLink navigation, browser Back/Forward), so this
 module adds no pageview code of its own and no SPA override.
 
-New to Hitsteps? [Start your 7-day Pro trial](https://www.hitsteps.com/register.php?utm_source=nuxt&utm_medium=plugin&utm_campaign=nuxt_integration).
-The trial starts when you confirm your card; cancel before it ends and you won't be charged.
-Then add your website and copy its tracking code from **Settings → Tracking Code**.
+New to Hitsteps? [Create your Hitsteps account](https://www.hitsteps.com/register.php?utm_source=nuxt&utm_medium=plugin&utm_campaign=nuxt_integration).
+Choose your plan and confirm your card to start a 7-day trial. Cancel before the trial ends
+and you won't be charged. You can add your website and install the tracker during Setup
+before trial confirmation. Follow the [Nuxt installation guide](https://www.hitsteps.com/plugin/?type=nuxt).
 
 ## Install
 
@@ -29,14 +30,34 @@ export default defineNuxtConfig({
 })
 ```
 
-Find your site code in Hitsteps under **Settings → Tracking Code** (it is the `code=` value
-of the tracking snippet there).
+During Setup, open the tracking-code step for your website. If you already have dashboard
+access, open **Settings → Tracking Code** for your site. Copy the 32-character hexadecimal
+site code after `code=` in the tracking snippet into `hitsteps.siteCode` in `nuxt.config.ts`.
+This public tracking identifier is visible in the page loader. Keep your separate API key private.
+
+## Build and check your first visit
+
+1. Rebuild and deploy your Nuxt site after saving the configuration.
+2. Open a published page in a private browser window with tracking allowed for the test visit.
+   View the page source and look for `hitsteps.dev` to check that the loader is present.
+   Loading the script alone does not confirm a recorded visit.
+3. Check that Hitsteps received the visit:
+   - Signed up directly and still awaiting trial confirmation? Within seven days of signup,
+     return to the tracking-code page in Setup and look for **First visit recorded**.
+   - If those seven days have elapsed and your account is still pending, choose your plan and
+     confirm your card to activate the trial, then check a fresh visit in the live dashboard.
+   - Already have dashboard access? Open the live dashboard and look for your test visit.
+
+The first-visit check confirms accepted data from the published page. To check client-side
+navigation once you have report access, open another page through a NuxtLink and then use
+browser Back. Look for each page change in your visit history. Automatic route counting was
+verified on Nuxt 4.7.1 and Nuxt 3.21.11. Query-only updates are treated as described below.
 
 ## Options
 
 | Option     | Default | Meaning                                                                    |
 | ---------- | ------- | -------------------------------------------------------------------------- |
-| `siteCode` | `''`    | 32-character hex site code from Settings → Tracking Code. Required.        |
+| `siteCode` | `''`    | 32-character hex site code from Setup or site Settings → Tracking Code. Required. |
 | `enabled`  | `true`  | `false` skips injection completely (build stays clean, no warning).        |
 
 - Missing or invalid `siteCode`: the build prints one warning and injects nothing. No broken
