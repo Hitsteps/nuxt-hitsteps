@@ -4,7 +4,7 @@ import { buildLoaderOptions, normalizeSiteCode } from './options.mjs';
 export default defineNuxtModule({
   meta: {
     name: 'nuxt-hitsteps',
-    version: '0.1.0',
+    version: '0.1.1',
     configKey: 'hitsteps',
     compatibility: {
       nuxt: '>=3.0.0',

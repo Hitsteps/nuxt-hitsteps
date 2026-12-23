@@ -10,9 +10,9 @@ const moduleSrc = readFileSync(join(root, 'dist/module.mjs'), 'utf8');
 const loaderSrc = readFileSync(join(root, 'dist/runtime/loader.mjs'), 'utf8');
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
 
-test('package identity: nuxt-hitsteps 0.1.0, ESM', () => {
+test('package identity: nuxt-hitsteps 0.1.1, ESM', () => {
   assert.equal(pkg.name, 'nuxt-hitsteps');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.1.1');
   assert.equal(pkg.type, 'module');
 });
 
@@ -59,6 +59,12 @@ test('runtime plugin uses #imports and a stable head script key', () => {
   assert.match(loaderSrc, /key: 'hitsteps-loader'/);
   assert.match(loaderSrc, /async: true/);
   assert.match(loaderSrc, /tagPosition: 'head'/);
+});
+
+test('runtime plugin opts out of Cloudflare Rocket Loader, attribute leading', () => {
+  // unhead renders entry props in object order: 'data-cfasync' must be the
+  // first property so the built tag carries it before src.
+  assert.match(loaderSrc, /'data-cfasync': 'false',\s*key: 'hitsteps-loader',\s*src: url/);
 });
 
 test('no manual pageview or spa override anywhere in the package', () => {

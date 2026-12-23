@@ -1,6 +1,6 @@
 {
   "name": "nuxt-hitsteps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hitsteps web analytics as a Nuxt module: one-time install of the standard loader with automatic SPA route tracking",
   "keywords": [
     "nuxt",
@@ -36,7 +36,7 @@
     "type": "git",
     "url": "git+https://github.com/Hitsteps/nuxt-hitsteps.git"
   },
-  "homepage": "https://github.com/Hitsteps/nuxt-hitsteps#readme",
+  "homepage": "https://www.hitsteps.com/plugin/?type=nuxt",
   "bugs": {
     "url": "https://github.com/Hitsteps/nuxt-hitsteps/issues"
   },
