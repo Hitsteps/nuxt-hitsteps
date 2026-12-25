@@ -1,14 +1,22 @@
 # nuxt-hitsteps
 
+See who is on your site right now, where they came from and which pages they open. Click heatmaps show you what gets their attention.
+
 Hitsteps web analytics as a [Nuxt module](https://nuxt.com/docs/guide/modules): a one-time
 installation that replaces the manual tracking snippet. The standard Hitsteps loader counts
 client-side route changes automatically (NuxtLink navigation, browser Back/Forward), so this
 module adds no pageview code of its own and no SPA override.
 
+![Hitsteps live visitors and visitor journey, example data](https://raw.githubusercontent.com/Hitsteps/nuxt-hitsteps/main/docs/images/live-visitors.png)
+
+![Hitsteps click heatmap on a page, example data](https://raw.githubusercontent.com/Hitsteps/nuxt-hitsteps/main/docs/images/click-heatmap.png)
+
+See each step for Nuxt, including how to check your first visit, in the [Nuxt install guide](https://www.hitsteps.com/plugin/?type=nuxt).
+
 New to Hitsteps? [Create your Hitsteps account](https://www.hitsteps.com/register.php?utm_source=nuxt&utm_medium=plugin&utm_campaign=nuxt_integration).
-Choose your plan and confirm your card to start a 7-day trial. Cancel before the trial ends
-and you won't be charged. You can add your website and install the tracker during Setup
-before trial confirmation. Follow the [Nuxt installation guide](https://www.hitsteps.com/plugin/?type=nuxt).
+Choose your plan and confirm your card to start a 7-day trial. Billing starts after the trial
+unless you cancel before it ends. You can add your website and install the tracker during Setup
+before trial confirmation.
 
 ## Install
 
